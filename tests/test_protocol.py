@@ -3,7 +3,8 @@ import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "custom_components"))
+sys.path.insert(0, os.path.dirname(__file__))
+import _load  # noqa: E402,F401
 
 from jebao import client as cl  # noqa: E402
 from jebao import protocol as pr  # noqa: E402

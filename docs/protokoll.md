@@ -36,3 +36,14 @@ Zusätzlich kommt direkt nach dem Login ein Paket vom Typ `62` (Nutzdaten `00`),
 | ab 20 | Füllbytes `ee`, letztes Byte `00` | ohne Daten |
 
 Die Bytes 8 bis 13 änderten sich einmal von selbst (`07 15 00 14 04 29` zu `0c 0b 00 16 01 1c`).
+
+## Suche per UDP (Port 12414)
+
+Anfrage: `00 00 00 03 03 00 00 03`. Die Pumpe antwortet auf eine Anfrage direkt an ihre Adresse
+(ob sie auch auf Broadcast antwortet, ist nicht geklärt; die Integration fragt daher jede Adresse
+mit offenem Port 12416 einzeln an).
+
+Antwort (Typ `04`), Felder mit zwei Byte Länge: Geräte-ID (22 Zeichen, steht in der App unter
+„Geräteinformation“), MAC (6 Byte), Hardwarekennung (8 Zeichen), Produktschlüssel (32 Zeichen).
+Danach Server (`euapi.gizwits.com:80`), Version des WLAN-Moduls (`4.1.4`) und `03030000` als Text.
+Zugeordnet wird die Pumpe über die MAC.

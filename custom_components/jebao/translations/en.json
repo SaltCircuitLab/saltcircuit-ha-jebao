@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "none": {
+        "title": "No Jebao pump found",
+        "description": "No new pump answered on the home network.",
+        "menu_options": {
+          "user": "Search again",
+          "manual": "Enter address manually"
+        }
+      },
+      "pick": {
+        "title": "Add Jebao pump",
+        "description": "Pumps found on the home network, matched by MAC address.",
+        "data": {
+          "host": "Device",
+          "name": "Device name"
+        }
+      },
+      "manual": {
+        "title": "Add Jebao pump by address",
+        "description": "Only needed if the search does not find the pump.",
+        "data": {
+          "host": "IP address",
+          "name": "Device name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No Jebao pump answers at this address."
+    },
+    "abort": {
+      "already_configured": "This pump is already set up."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Running"
+      },
+      "feeding": {
+        "name": "Feeding mode"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Power"
+      }
+    }
+  }
+}

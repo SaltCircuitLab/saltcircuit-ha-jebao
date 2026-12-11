@@ -12,6 +12,7 @@ Unbekannt: Byte 0 und Byte 3 ff. (siehe docs/protokoll.md).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 PORT_TCP = 12416
@@ -19,6 +20,8 @@ PORT_UDP = 12414
 PREFIX = b"\x00\x00\x00\x03"
 PING_INTERVAL = 4.0
 
+MSG_DISCOVERY_REQUEST = 0x03
+MSG_DISCOVERY_REPLY = 0x04
 MSG_PASSCODE_REQUEST = 0x06
 MSG_PASSCODE_REPLY = 0x07
 MSG_LOGIN = 0x08
@@ -113,3 +116,45 @@ def parse_status(payload: bytes) -> PumpState | None:
         feeding=bool(flags & FLAG_FEEDING),
         percent=percent,
     )
+
+
+@dataclass(frozen=True)
+class Discovery:
+    did: str
+    mac: str
+    firmware: str | None
+
+
+def parse_discovery(data: bytes) -> Discovery | None:
+    """Liest die Antwort auf die UDP-Suche (Port 12414).
+
+    Felder mit zwei Byte Länge: Geräte-ID (22 Zeichen), MAC (6 Byte), Hardwarekennung,
+    Produktschlüssel (32 Zeichen). Danach folgen Server und Version als Text.
+    """
+    try:
+        frames, _ = split_frames(data)
+    except ProtocolError:
+        return None
+    for frame in frames:
+        if frame.msg_type != MSG_DISCOVERY_REPLY:
+            continue
+        payload, pos, fields = frame.payload, 0, []
+        for _ in range(4):
+            if pos + 2 > len(payload):
+                return None
+            size = int.from_bytes(payload[pos:pos + 2], "big")
+            pos += 2
+            if pos + size > len(payload):
+                return None
+            fields.append(payload[pos:pos + size])
+            pos += size
+        did, mac = fields[0], fields[1]
+        if len(mac) != 6:
+            return None
+        version = re.search(rb"\x00(\d+\.\d+\.\d+)\x00", payload[pos:])
+        return Discovery(
+            did=did.decode("ascii", "replace"),
+            mac=mac.hex().upper(),
+            firmware=version.group(1).decode() if version else None,
+        )
+    return None

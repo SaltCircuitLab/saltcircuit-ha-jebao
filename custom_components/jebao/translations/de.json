@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "none": {
+        "title": "Keine Jebao-Pumpe gefunden",
+        "description": "Im Heimnetz hat keine neue Pumpe geantwortet.",
+        "menu_options": {
+          "user": "Erneut suchen",
+          "manual": "Adresse selbst eintragen"
+        }
+      },
+      "pick": {
+        "title": "Jebao-Pumpe hinzufügen",
+        "description": "Gefundene Pumpen im Heimnetz, zugeordnet wird über die MAC-Adresse.",
+        "data": {
+          "host": "Gerät",
+          "name": "Name des Geräts"
+        }
+      },
+      "manual": {
+        "title": "Jebao-Pumpe per Adresse hinzufügen",
+        "description": "Nur nötig, wenn die Suche die Pumpe nicht findet.",
+        "data": {
+          "host": "IP-Adresse",
+          "name": "Name des Geräts"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet keine Jebao-Pumpe."
+    },
+    "abort": {
+      "already_configured": "Diese Pumpe ist schon eingerichtet."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Läuft"
+      },
+      "feeding": {
+        "name": "Futtermodus"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Leistung"
+      }
+    }
+  }
+}
