@@ -5,7 +5,7 @@ name: Release
 # mit dem passenden Abschnitt aus CHANGELOG.md als Beschreibung.
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths:
       - "custom_components/**"
       - "CHANGELOG.md"
