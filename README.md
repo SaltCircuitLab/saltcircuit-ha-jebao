@@ -13,7 +13,7 @@ Steuern ist bewusst nicht eingebaut. Die Jebao-Aqua-App funktioniert parallel we
 
 ## Installation (HACS / Marketplace)
 1. Einstellungen → Marketplace (bzw. HACS) → Menü → **Benutzerdefiniertes Repository / Add from link**.
-2. `https://github.com/SyfKoJin/saltcircuit-ha-jebao`, Typ **Integration**.
+2. `https://github.com/SaltCircuitLab/saltcircuit-ha-jebao`, Typ **Integration**.
 3. Herunterladen, Home Assistant neu starten.
 4. Einstellungen → Geräte & Dienste → **Integration hinzufügen** → *Jebao (inoffiziell)*. Home Assistant durchsucht das Heimnetz, gefundene Pumpen werden mit ihrer MAC-Adresse angezeigt.
 
